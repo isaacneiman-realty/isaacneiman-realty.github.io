@@ -62,7 +62,7 @@ body{padding-bottom:70px}
 <label class="fl">Down payment (%)<input id="md" type="number" inputmode="decimal" value="20"></label>
 <label class="fl">Interest rate (%)<input id="mr" type="number" inputmode="decimal" step="0.01" value="6.5"></label>
 <label class="fl">Loan term (years)<select id="mt"><option>30</option><option>20</option><option>15</option></select></label>
-<label class="fl">Property tax, per year<span style="display:flex;gap:8px"><input id="tx" type="number" inputmode="decimal" step="0.01" value="1.5" style="flex:1"><select id="tu" style="width:90px"><option value="p">% of price</option><option value="d">$ per year</option></select></span></label>
+<label class="fl">Property tax, per year<span style="display:flex;gap:8px"><input id="tx" type="number" inputmode="decimal" step="0.01" value="1.5" style="flex:1;min-width:0"><select id="tu" style="width:135px"><option value="p">% of price</option><option value="d">$ per year</option></select></span></label>
 <label class="fl">Homeowners insurance ($ per year)<input id="ins" type="number" inputmode="decimal" value="1500"></label>
 <label class="fl">HOA fees ($ per month)<input id="hoa" type="number" inputmode="decimal" value="0"></label>
 <div id="pmw" style="display:none"><label class="fl">PMI, per year (% of loan). Applies when down payment is under 20%<input id="pmi" type="number" inputmode="decimal" step="0.01" value="0.5"></label></div>
