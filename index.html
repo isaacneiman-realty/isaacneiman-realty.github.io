@@ -19,15 +19,26 @@ a.b.r{background:#c0282d}a.b.o{background:#fff;color:#0f2a63;border:2px solid #0
 .row{display:flex;gap:10px}.row a.b{flex:1;margin:10px 0}
 .list{margin:0;padding-left:20px;line-height:1.7;font-size:16px}
 .steps{margin:0;padding-left:20px;line-height:1.7;font-size:16px}.chips{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px}.chip{flex:1;text-align:center;background:#eef1f8;border:2px solid #c0282d;color:#0f2a63;font-weight:bold;border-radius:12px;padding:12px 8px;font-size:16px}.q{margin:0 0 14px;padding:12px 14px;border-left:4px solid #c0282d;background:#eef1f8;border-radius:0 10px 10px 0;font-size:15px;line-height:1.5}.q cite{display:block;margin-top:8px;font-style:normal;font-weight:bold;font-size:13px;color:#0f2a63}.foot{text-align:center;font-size:12px;color:#5b6784;line-height:1.5;padding:4px 10px}
+.hero{background:linear-gradient(160deg,rgba(15,42,99,.88),rgba(29,74,168,.78)),url(https://images.unsplash.com/photo-1675583131102-53b3155b57d4?auto=format&fit=crop&w=900&q=65) center/cover;padding:52px 22px 70px}
+.hero>*{animation:up .8s both}.hero h1{animation-delay:.1s}.hero .co{animation-delay:.2s}.hero .tag{animation-delay:.3s}.hero .cta{animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cta{display:inline-block;margin-top:20px;background:#c0282d;color:#fff;text-decoration:none;font-weight:bold;padding:14px 26px;border-radius:30px;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;border-radius:14px;scrollbar-width:none}.car::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:center}.sl img{width:100%;height:210px;object-fit:cover;border-radius:14px;display:block}
+.card{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.card.in{opacity:1;transform:none}
+a.b{transition:transform .15s}a.b:active{transform:scale(.97)}
+.wrap{max-width:480px}
+@media (prefers-reduced-motion:reduce){.hero>*,.card{animation:none;transition:none;opacity:1;transform:none}}
 </style></head><body>
 <div class="hero"><div class="mono">IN</div><h1>Isaac Neiman</h1><p class="co">Real Estate Agent, Crossroads Realty</p>
-<p class="tag">Buying or selling in Ocean and Monmouth County? Reach me in one tap.</p></div>
+<p class="tag">Buying or selling in Ocean and Monmouth County? Reach me in one tap.</p><a class="cta" href="#contact">Get in touch</a></div>
 <div class="wrap">
-<div class="card"><h2>Get in touch</h2>
+<div class="card" id="contact"><h2>Get in touch</h2>
 <a class="b r" href="sms:+19177019841">Text me</a>
 <div class="row"><a class="b" href="tel:+19177019841">Call</a><a class="b" href="https://wa.me/19177019841">WhatsApp</a></div>
 <a class="b" href="mailto:ineiman@crnj.com">Email me</a>
 <a class="b o" href="isaac-neiman.vcf" download>Save my contact</a></div>
+<div class="card"><h2>Homes and neighborhoods</h2><div class="car" id="car"><div class="sl"><img src="https://images.unsplash.com/photo-1675583131102-53b3155b57d4?auto=format&fit=crop&w=800&q=65" alt="Craftsman style home" loading="eager" width="800" height="533"></div><div class="sl"><img src="https://images.unsplash.com/photo-1724955092147-243115cac5c4?auto=format&fit=crop&w=800&q=65" alt="Blue home with a fence" loading="lazy" width="800" height="533"></div><div class="sl"><img src="https://images.unsplash.com/photo-1671410304529-f4e4f1c94afb?auto=format&fit=crop&w=800&q=65" alt="Aerial view of a neighborhood" loading="lazy" width="800" height="533"></div><div class="sl"><img src="https://images.unsplash.com/photo-1666221651526-b57b9a22615e?auto=format&fit=crop&w=800&q=65" alt="Waterfront boardwalk" loading="lazy" width="800" height="533"></div><div class="sl"><img src="https://images.unsplash.com/photo-1685248598739-bd34a361de03?auto=format&fit=crop&w=800&q=65" alt="Beach at sunrise" loading="lazy" width="800" height="533"></div></div><p style="margin:8px 0 0;font-size:12px;color:#5b6784">Swipe for more. Stock photos from Unsplash.</p></div>
 <div class="card"><h2>How I help</h2>
 <ol class="steps"><li>Tell me what you are looking for, by text, call or WhatsApp</li><li>I send you homes that fit, or a plan to sell yours</li><li>I walk you through each step until closing</li></ol></div>
 <div class="card"><h2>Areas I serve</h2>
@@ -45,5 +56,11 @@ a.b.r{background:#c0282d}a.b.o{background:#fff;color:#0f2a63;border:2px solid #0
 <div class="card"><h2>Thinking of selling?</h2>
 <ul class="list"><li>Find out what your home could sell for</li><li>Talk through pricing and how to market it</li><li>Straight answers, no pressure</li></ul>
 <a class="b" href="mailto:ineiman@crnj.com?subject=Free%20home%20value">Ask for a free home value</a></div>
-<p class="foot">Isaac Neiman | Crossroads Realty<br>917-701-9841 | ineiman@crnj.com</p>
-</div></body></html>
+<p class="foot">Photos from Unsplash (free license).<br>Isaac Neiman | Crossroads Realty<br>917-701-9841 | ineiman@crnj.com</p>
+</div><script>
+var c=document.getElementById('car'),i=0;
+setInterval(function(){if(!c)return;i=(i+1)%c.children.length;c.scrollTo({left:c.children[i].offsetLeft-c.children[0].offsetLeft,behavior:'smooth'})},4000);
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll('.card').forEach(function(el){io.observe(el)});
+</script>
+</body></html>
