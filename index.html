@@ -57,13 +57,18 @@ body{padding-bottom:70px}
 <a class="b o" id="hve" href="mailto:ineiman@crnj.com?subject=Home%20value%20request">Send to Isaac by email</a>
 <p class="sm">Opens your own messaging app. Nothing is sent until you press send.</p></form></div>
 <div class="card"><h2>Mortgage payment calculator</h2>
-<p class="sm" style="margin:0 0 10px">Example numbers shown. Change them to see your estimate.</p>
+<p class="sm" style="margin:0 0 10px">All numbers shown are examples I picked, not market figures. Change them to see your estimate.</p>
 <label class="fl">Home price ($)<input id="mp" type="number" inputmode="decimal" value="500000"></label>
 <label class="fl">Down payment (%)<input id="md" type="number" inputmode="decimal" value="20"></label>
 <label class="fl">Interest rate (%)<input id="mr" type="number" inputmode="decimal" step="0.01" value="6.5"></label>
 <label class="fl">Loan term (years)<select id="mt"><option>30</option><option>20</option><option>15</option></select></label>
-<div class="res"><div class="rl">Estimated monthly payment</div><div class="rv" id="mo">$0</div><div class="rl" id="mn"></div></div>
-<p class="sm">Principal and interest only. Does not include property tax, insurance or other costs. Estimate only, not a loan offer. Talk to a lender for real numbers.</p></div>
+<label class="fl">Property tax, per year<span style="display:flex;gap:8px"><input id="tx" type="number" inputmode="decimal" step="0.01" value="1.5" style="flex:1"><select id="tu" style="width:90px"><option value="p">% of price</option><option value="d">$ per year</option></select></span></label>
+<label class="fl">Homeowners insurance ($ per year)<input id="ins" type="number" inputmode="decimal" value="1500"></label>
+<label class="fl">HOA fees ($ per month)<input id="hoa" type="number" inputmode="decimal" value="0"></label>
+<div id="pmw" style="display:none"><label class="fl">PMI, per year (% of loan). Applies when down payment is under 20%<input id="pmi" type="number" inputmode="decimal" step="0.01" value="0.5"></label></div>
+<div class="res"><div class="rl">Estimated total monthly payment</div><div class="rv" id="mo">$0</div><div class="rl" id="mn"></div>
+<table id="bk" style="width:100%;margin-top:10px;font-size:14px;border-collapse:collapse;color:#fff;text-align:left"></table></div>
+<p class="sm">Estimate only, not a loan offer. Actual taxes, insurance, PMI and HOA vary by property and lender. Talk to a lender for real numbers.</p></div>
 <div class="card"><h2>Neighborhood guides</h2><p class="sm" style="margin:0 0 10px">Tap a town. Ask me about the specific streets and listings you care about.</p><details><summary>Lakewood</summary><p>Lakewood Township is in Ocean County, New Jersey, and was incorporated in 1892.</p><a class="b o sm2" href="http://link.flexmls.com/1ajzu3d4rsv1,17">Search homes on the market</a></details><details><summary>Jackson</summary><p>Jackson Township is in Ocean County. Local landmarks include Six Flags Great Adventure and Prospertown Lake.</p><a class="b o sm2" href="http://link.flexmls.com/1ajzu3d4rsv1,17">Search homes on the market</a></details><details><summary>Howell</summary><p>Howell Township is in Monmouth County. The Manasquan Reservoir is located there.</p><a class="b o sm2" href="http://link.flexmls.com/1ajzu3d4rsv1,17">Search homes on the market</a></details><details><summary>Toms River</summary><p>Toms River is a township on the Jersey Shore in Ocean County. Its mainland community is the county seat of Ocean County.</p><a class="b o sm2" href="http://link.flexmls.com/1ajzu3d4rsv1,17">Search homes on the market</a></details><details><summary>Manchester</summary><p>Manchester Township is in Ocean County and is nicknamed "The Great Pine City".</p><a class="b o sm2" href="http://link.flexmls.com/1ajzu3d4rsv1,17">Search homes on the market</a></details><p class="sm" style="margin-top:10px">Facts from public references (Wikipedia). For schools, taxes and market data, ask me for current numbers.</p></div>
 <div class="card"><h2>Homes and neighborhoods</h2><div class="car" id="car"><div class="sl"><img src="https://images.unsplash.com/photo-1675583131102-53b3155b57d4?auto=format&fit=crop&w=800&q=65" alt="Craftsman style home" loading="eager" width="800" height="533"></div><div class="sl"><img src="https://images.unsplash.com/photo-1724955092147-243115cac5c4?auto=format&fit=crop&w=800&q=65" alt="Blue home with a fence" loading="lazy" width="800" height="533"></div><div class="sl"><img src="https://images.unsplash.com/photo-1671410304529-f4e4f1c94afb?auto=format&fit=crop&w=800&q=65" alt="Aerial view of a neighborhood" loading="lazy" width="800" height="533"></div><div class="sl"><img src="https://images.unsplash.com/photo-1666221651526-b57b9a22615e?auto=format&fit=crop&w=800&q=65" alt="Waterfront boardwalk" loading="lazy" width="800" height="533"></div><div class="sl"><img src="https://images.unsplash.com/photo-1685248598739-bd34a361de03?auto=format&fit=crop&w=800&q=65" alt="Beach at sunrise" loading="lazy" width="800" height="533"></div></div><p style="margin:8px 0 0;font-size:12px;color:#5b6784">Swipe for more. Stock photos from Unsplash.</p></div>
 <div class="card"><h2>How I help</h2>
@@ -89,9 +94,12 @@ document.querySelectorAll('.card').forEach(function(el){io.observe(el)});
 <div class="bar"><a class="r" href="sms:+19177019841">Text</a><a href="tel:+19177019841">Call</a><a href="https://wa.me/19177019841">WhatsApp</a></div>
 <script>
 function $(i){return document.getElementById(i)}
-function calc(){var p=+$('mp').value||0,d=+$('md').value||0,r=(+$('mr').value||0)/1200,n=(+$('mt').value)*12,L=p*(1-Math.min(Math.max(d,0),100)/100),m=r>0?L*r/(1-Math.pow(1+r,-n)):L/n;
-$('mo').textContent='$'+Math.round(m).toLocaleString('en-US');$('mn').textContent='Loan amount $'+Math.round(L).toLocaleString('en-US')}
-['mp','md','mr','mt'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+function calc(){var p=+$('mp').value||0,d=Math.min(Math.max(+$('md').value||0,0),100),r=(+$('mr').value||0)/1200,n=(+$('mt').value)*12,L=p*(1-d/100),pi=r>0?L*r/(1-Math.pow(1+r,-n)):L/n,tx=+$('tx').value||0,tax=($('tu').value=='p'?p*tx/100:tx)/12,ins=(+$('ins').value||0)/12,hoa=+$('hoa').value||0,pm=0;
+$('pmw').style.display=d<20?'block':'none';if(d<20)pm=L*((+$('pmi').value||0)/100)/12;
+var tot=pi+tax+ins+hoa+pm,f=function(x){return '$'+Math.round(x).toLocaleString('en-US')},rows=[['Principal and interest',pi],['Property tax',tax],['Homeowners insurance',ins],['HOA fees',hoa]];if(d<20)rows.push(['PMI',pm]);
+$('mo').textContent=f(tot);$('mn').textContent='Loan amount '+f(L);
+$('bk').innerHTML=rows.map(function(x){return '<tr><td style="padding:3px 0;border-top:1px solid rgba(255,255,255,.25)">'+x[0]+'</td><td style="text-align:right;border-top:1px solid rgba(255,255,255,.25)">'+f(x[1])+'</td></tr>'}).join('')}
+['mp','md','mr','mt','tx','tu','ins','hoa','pmi'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
 function hv(){var a=$('hva').value.trim(),n=$('hvn').value.trim();var t='Home value request. Address: '+a+'. Name: '+n+'.';
 $('hvs').href='sms:+19177019841?&body='+encodeURIComponent(t);
 $('hve').href='mailto:ineiman@crnj.com?subject='+encodeURIComponent('Home value request')+'&body='+encodeURIComponent(t)}
